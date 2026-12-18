@@ -568,8 +568,8 @@ Is there any readable text inside?	Чи є всередині якийсь чи�
 Is this file safe to open?	Чи безпечно відкривати цей файл?
 It closed straight away.	Воно одразу закрилося.
 It closed straight away. It said:	Воно одразу закрилося. Там було написано:
-It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	 Його ще немає на цьому комп’ютері. Craft Anything може завантажити Ghidra {версія} та потрібне середовище виконання Java (близько {мб} МБ), перевірити обидва варіанти на відповідність контрольним сумам видавців та встановити їх у власній папці. Нічого більше на вашому комп’ютері не змінюється.
-It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	Його ще немає на цьому комп’ютері. Встановіть Ghidra {версія} зі сторінки випуску, а потім виберіть папку.
+It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	 Його ще немає на цьому комп’ютері. Craft Anything може завантажити Ghidra {version} та потрібне середовище виконання Java (близько {mb} МБ), перевірити обидва варіанти на відповідність контрольним сумам видавців та встановити їх у власній папці. Нічого більше на вашому комп’ютері не змінюється.
+It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	Його ще немає на цьому комп’ютері. Встановіть Ghidra {version} зі сторінки випуску, а потім виберіть папку.
 It's already open.	Воно вже відкрите.
 It's already open. Right-click it to open another copy.	 Він уже відкритий. Клацніть правою кнопкою миші, щоб відкрити іншу копію.
 It's done	Зроблено
@@ -1357,8 +1357,8 @@ your files there are the app, edited in place	 ваші файли є в дод�
 {gb} GB for programs up to {size}	{gb} ГБ для програм розміром до {size}
 {gb} GB up to {size}	{gb} ГБ до {size}
 {held} of {n} requirements met	Виконано {held} з {n} вимог
-{id} · {summary}	{id} · {резюме}
-{in} in, {out} out.	 {в} всередину, {вихід} назовні.
+{id} · {summary}	{id} · {summary}
+{in} in, {out} out.	 {in} всередину, {out} назовні.
 {k}: {s}	{k}: {s}
 {lbl}  {}	{lbl} {}
 {line}, and {n} more	{line} та ще {n}
@@ -1369,7 +1369,7 @@ your files there are the app, edited in place	 ваші файли є в дод�
 {name} can't be attached: it isn't a PNG, JPEG, GIF or WebP picture.	 Неможливо прикріпити зображення {name}: воно не є зображенням у форматі PNG, JPEG, GIF або WebP.
 {name} can't be kept to only reading, so it isn't asked questions. Ask with Claude Code, or with an AI that has an API key.	 {name} не може обмежуватися лише читанням, тому йому не ставлять питань. Запитайте за допомогою Claude Code або штучного інтелекту, який має ключ API.
 {name} is ready	{name} готовий(-а)
-{name} is ready.	{name} готовий/готова.
+{name} is ready.	{name} готовий.
 {name} isn't available yet in this build.	{name} ще недоступний у цій збірці.
 {name} isn't on this computer yet.	{name} ще не на цьому комп'ютері.
 {name} key	Ключ {name}
@@ -1384,14 +1384,14 @@ your files there are the app, edited in place	 ваші файли є в дод�
 {n} tokens	{n} токенів
 {n} · ${spent:.2} of ${budget:.2}	{n} · ${spent:.2} від ${budget:.2}
 {n} · ${spent} of ${budget}	{n} · ${spent} of ${budget}
-{scenes} {}	{сцени} {}
-{text}, {}	 {текст}, {}
+{scenes} {}	{scenes} {}
+{text}, {}	 {text}, {}
 {title} hit a bug and stopped safely. ({what})	{title} натрапив на помилку та безпечно завершив роботу. ({what})
 {title} {id}	{title} {id}
 {title} · {:.0}%	{title} · {:.0}%
-{tool} finished	{інструмент} завершено
-{tool}: {}	{інструмент}: {}
-{what} panicked: {msg}	{what} запанікував: {повідомлення}
+{tool} finished	{tool} завершено
+{tool}: {}	{tool}: {}
+{what} panicked: {msg}	{what} запанікував: {msg}
 {} GB	{} ГБ
 {} isn't available yet in this build.	{} ще недоступний у цій збірці.
 {} item(s)	{} товар(ів)
@@ -1401,7 +1401,7 @@ your files there are the app, edited in place	 ваші файли є в дод�
 {} {said}	{} {said}
 {} {then}	{} {then}
 {} {v}	{} {v}
-{} {why}	{} {чому}
+{} {why}	{} {why}
 {} {} · {}{cost}	{} {} · {}{cost}
 {} · {mode}	{} · {mode}
 {}: {e}	{}: {e}
