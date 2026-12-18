@@ -609,7 +609,7 @@ Key saved	Ключ збережено
 Keyed archive	Архів з ключем
 Kind	Вид
 Language	Мова
-Last: {what}	Останнє: {що}
+Last: {what}	Останнє: {what}
 Launch an app	Запуск програми
 Leave a few GB for the rest of your computer.	Залиште кілька ГБ для решти вашого комп'ютера.
 Leave a path empty to use the managed install. We never need environment variables.	 Залиште шлях порожнім, щоб використовувати керовану інсталяцію. Нам ніколи не потрібні змінні середовища.
@@ -738,7 +738,7 @@ None yet. Screenshots help it look right.	Поки що нічого. Знімк
 Not allowed	Не дозволено
 Not allowed.	Не дозволено.
 Not available yet	Ще недоступно
-Not compared yet: {what}	Ще не порівнювали: {що}
+Not compared yet: {what}	Ще не порівнювали: {what}
 Not installed	Не встановлено
 Not now	Не зараз
 Nothing allowed yet.	Поки що нічого не дозволено.
@@ -757,7 +757,7 @@ Nothing to show	Нічого показати
 Nothing uses it until it's on again; it keeps its key.	Ніщо не використовує його, поки він знову не ввімкнеться; він зберігає свій ключ.
 Start fresh	Почніть з чистого аркуша
 Now	Зараз
-Now: {what} ({time})	Зараз: {що} ({час})
+Now: {what} ({time})	Зараз: {what} ({time})
 Objective-C classes	Класи Objective-C
 Objective-C protocols	Протоколи Objective-C
 Observe a JS runtime	Спостерігайте за виконанням JS
@@ -876,7 +876,7 @@ Preview a project's website	Попередній перегляд веб-сай�
 Preview the website	Попередній перегляд веб-сайту
 Previous address	Попередня адреса
 Program: found automatically	Програма: знайдено автоматично
-Program: {path}	Програма: {шлях}
+Program: {path}	Програма: {path}
 Programs (native code)	Програми (власний код)
 Progress	Прогрес
 Project details	Деталі проекту
@@ -907,7 +907,7 @@ Read the plugin's tools	Ознайомтеся з інструментами п�
 Read the project	Прочитайте проєкт
 Reading what's inside…	 Читаючи, що всередині…
 Ready	Готовий
-Ready: {what} is on this computer.	Готово: {що} є на цьому комп'ютері.
+Ready: {what} is on this computer.	Готово: {what} є на цьому комп'ютері.
 Reasoning	Міркування
 Rebuild status	Стан реконструкції
 Record a finding	Записати висновок
@@ -1068,7 +1068,7 @@ Stop a pinned build	Зупинити закріплену збірку
 Stop a rebuild	Зупинити перебудову
 Stop a stand-in backend	Зупинити резервний бекенд
 Stop generated assets	Зупинити створення активів
-Stop listing {folder}	Припинити показ {папки}
+Stop listing {folder}	Припинити показ {folder}
 Stopped here	Зупинився тут
 Stops the current step and sends your notes straight away.	Зупиняє поточний крок і одразу надсилає ваші нотатки.
 Strings	Струни
@@ -1228,7 +1228,7 @@ What does this app store?	Що зберігає цей додаток?
 What does this contract do?	Що передбачає цей контракт?
 What does this module do?	Що робить цей модуль?
 What does this program do?	Що робить ця програма?
-What does {what} do?	Що робить {що}?
+What does {what} do?	Що робить {what}?
 What happened in this build	Що сталося в цій збірці
 What is it	Що це таке
 What is this?	Що це?
@@ -1290,7 +1290,7 @@ Write inline comment	Написати вбудований коментар
 Write pseudo-C to a folder	Записати псевдо-C у папку
 Write the brief	Напишіть короткий опис
 Write the handoff	Напишіть передавальний лист
-Wrote {what} to {}	Написав {що} до {}
+Wrote {what} to {}	Написав {what} до {}
 You answered: {a}	Ви відповіли: {a}
 You chose:	Ви обрали:
 You're all set	Ви все готові
@@ -1349,11 +1349,11 @@ yesterday	вчора
 your files there are the app, edited in place	 ваші файли є в додатку, відредаговані на місці
 {:.1} GB	{:.1} ГБ
 {:.1}M	{:.1}М
-{backend}: {input_tokens} in / {output_tokens} out{cost}	{backend}: {input_tokens} вхід / {output_tokens} вихід {вартість}
-{cost} (estimate)	{вартість} (оцінка)
-{c} · {size}	{c} · {розмір}
-{done} of {all} done	{готово} з {усіх} виконано
-{gb} GB for bigger ones	{gb} GB для більших
+{backend}: {input_tokens} in / {output_tokens} out{cost}	{backend}: {input_tokens} вхід / {output_tokens} вихід {cost}
+{cost} (estimate)	{cost} (estimate)
+{c} · {size}	{c} · {size}
+{done} of {all} done	{done} з {all} виконано
+{gb} GB for bigger ones	{gb} ГБ для більших
 {gb} GB for programs up to {size}	{gb} ГБ для програм розміром до {size}
 {gb} GB up to {size}	{gb} ГБ до {size}
 {held} of {n} requirements met	Виконано {held} з {n} вимог
@@ -1362,7 +1362,7 @@ your files there are the app, edited in place	 ваші файли є в дод�
 {k}: {s}	{k}: {s}
 {lbl}  {}	{lbl} {}
 {line}, and {n} more	{line} та ще {n}
-{mb} MB	{мб} МБ
+{mb} MB	{mb} МБ
 {name} builds what you make.	 {name} створює те, що створюєте ви.
 {name} builds what you make; answers come from {brain}.	 {name} створює те, що створюєте ви; відповіді надходять від {brain}.
 {name} can't be attached: a message takes pictures up to 20 MB.	{name} не можна прикріпити: повідомлення містить зображення розміром до 20 МБ.
@@ -1382,8 +1382,8 @@ your files there are the app, edited in place	 ваші файли є в дод�
 {n} picture(s) to match.	{n} зображення(й) для збігу.
 {n} step(s) didn't work and were retried or skipped.	Кроки ({n}) не спрацювали та були повторені або пропущені.
 {n} tokens	{n} токенів
-{n} · ${spent:.2} of ${budget:.2}	{n} · ${витрачено:.2} від ${бюджету:.2}
-{n} · ${spent} of ${budget}	{n} · ${спітнуто} з ${бюджету}
+{n} · ${spent:.2} of ${budget:.2}	{n} · ${spent:.2} від ${budget:.2}
+{n} · ${spent} of ${budget}	{n} · ${spent} of ${budget}
 {scenes} {}	{сцени} {}
 {text}, {}	 {текст}, {}
 {title} hit a bug and stopped safely. ({what})	{title} натрапив на помилку та безпечно завершив роботу. ({what})
@@ -1391,22 +1391,22 @@ your files there are the app, edited in place	 ваші файли є в дод�
 {title} · {:.0}%	{title} · {:.0}%
 {tool} finished	{інструмент} завершено
 {tool}: {}	{інструмент}: {}
-{what} panicked: {msg}	{що} запанікував: {повідомлення}
+{what} panicked: {msg}	{what} запанікував: {повідомлення}
 {} GB	{} ГБ
 {} isn't available yet in this build.	{} ще недоступний у цій збірці.
 {} item(s)	{} товар(ів)
 {} key	Клавіша {}
 {} report.md	{} report.md
-{} {name}	{} {ім'я}
-{} {said}	{} {сказав}
-{} {then}	{} {тоді}
+{} {name}	{} {name}
+{} {said}	{} {said}
+{} {then}	{} {then}
 {} {v}	{} {v}
 {} {why}	{} {чому}
-{} {} · {}{cost}	{} {} · {}{вартість}
-{} · {mode}	{} · {режим}
+{} {} · {}{cost}	{} {} · {}{cost}
+{} · {mode}	{} · {mode}
 {}: {e}	{}: {e}
-{}: {some}{more}.	{}: {деякі}{більше}.
-{}: {state}	{}: {штат}
+{}: {some}{more}.	{}: {some}{more}.
+{}: {state}	{}: {state}
 {}h {:02}m	{}год {:02}хв
 {}m {:02}s	{}хв {:02}с
 Showing {n}. Use the filter to find the rest.	 Показано {n}. Використайте фільтр, щоб знайти решту.
@@ -1465,7 +1465,7 @@ In this project, {kind}: {choice}.	У цьому проєкті {kind}: {choice}
 Couldn't change the approvals:	Не вдалося змінити схвалення:
 What the builder may do without asking you, in this project.	 Що забудовник може зробити в цьому проекті, не питаючи вас.
 Default follows Auto mode: with it on, what can be undone goes ahead and the rest is refused; with it off, the builder asks.	 За замовчуванням використовується автоматичний режим: якщо його ввімкнено, те, що можна скасувати, продовжується, а решта відхиляється; якщо його вимкнено, конструктор запитує.
-Connecting to {name}… {seconds} s	Підключення до {name}… {секунди} с
+Connecting to {name}… {seconds} s	Підключення до {name}… {seconds} с
 Stopped adding {name}.	Додавання {name} зупинено.
 It isn't there any more, so {program} runs in its place.	 Його більше немає, тому {program} виконується замість нього.
 Use it	Використовуйте це
@@ -1485,10 +1485,10 @@ The update worker stopped unexpectedly. Try checking again.	Роботу пла�
 This installation is managed externally. Update it with its package manager or open Releases.	 Цим встановленням керує зовнішній користувач. Оновіть його за допомогою менеджера пакетів або відкрийте "Релізи".
 Update and restart	Оновлення та перезапуск
 Update ready. Restarting…	Оновлення готове. Перезапуск…
-Updated to {version}.	Оновлено до {версії}.
+Updated to {version}.	Оновлено до {version}.
 Use Releases or your package manager to update this installation.	Використовуйте Releases або ваш менеджер пакетів для оновлення цієї інсталяції.
 You're up to date.	Ви в курсі подій.
-{version} is available.	Доступна {версія}.
+{version} is available.	Доступна {version}.
 Custom endpoint	Користувацька кінцева точка
 Custom LLM endpoint	Користувацька кінцева точка LLM
 Any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	 Будь-який рушій, що розмовляє API OpenAI, такий як llama.cpp, або розміщений сервіс з його ключем.
@@ -1506,9 +1506,9 @@ Looking for models…	Шукаю моделей…
 1 model found	Знайдено 1 модель
 It lists no models yet.	У ньому поки що немає переліку моделей.
 Testing… a model that isn't loaded yet can take a minute	 Тестування… моделі, яка ще не завантажена, може тривати хвилину
-Answered in {seconds} s	Відповідь отримано за {секунд} с
-Answered in {seconds} s: {reply}	Відповідь надано за {секунд} с: {reply}
-Installed: {reply}	Встановлено: {відповідь}
+Answered in {seconds} s	Відповідь отримано за {seconds} с
+Answered in {seconds} s: {reply}	Відповідь надано за {seconds} с: {reply}
+Installed: {reply}	Встановлено: {reply}
 Test	Тест
 Testing…	Тестування…
 Test an AI	Тестування ШІ
