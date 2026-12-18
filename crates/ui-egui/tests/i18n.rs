@@ -134,6 +134,7 @@ fn chinese_startup_language_menu_and_saved_selection() {
         ("ka", "ქართული", "ენა"),
         ("ko", "한국어", "언어"),
         ("vi", "Tiếng Việt", "Ngôn ngữ"),
+        ("uk", "Українська", "Мова"),
     ] {
         let settings = Settings { mode: Mode::Beginner, first_run_done: true, language: code.into(), ..Default::default() };
         let mut existing = harness(settings, &temp.path().join(code));
