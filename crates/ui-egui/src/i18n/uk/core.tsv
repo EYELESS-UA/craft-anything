@@ -15,11 +15,11 @@ The saved model is no longer visible. Choose another model or the OpenCode defau
 The saved thinking depth is unavailable for this model. Choose its default or an offered depth.	Збережена глибина мислення недоступна для цієї моделі. Виберіть глибину за замовчуванням або запропоновану.
 List an agent's models	Перелічіть моделі агента
 Choose an agent's model and thinking	Виберіть модель та мислення агента
-GB	Велика Британія
+ GB	ГБ
  and {n} more	та ще {n}
-{ascii}	{ascii}
-· ${c:.2}	· ${c:.2}
-· ssh {h}	· ssh {h}
+ {ascii}	{ascii}
+ · ${c:.2}	 · ${c:.2}
+ · ssh {h}	 · ssh {h}
 (1 picture attached)	(1 зображення додається)
 ({n} pictures attached)	(Додано {n} зображень)
 , ${c:.4}	 , ${c:.4}
@@ -1489,7 +1489,6 @@ Updated to {version}.	Оновлено до {версії}.
 Use Releases or your package manager to update this installation.	Використовуйте Releases або ваш менеджер пакетів для оновлення цієї інсталяції.
 You're up to date.	Ви в курсі подій.
 {version} is available.	Доступна {версія}.
-	
 Custom endpoint	Користувацька кінцева точка
 Custom LLM endpoint	Користувацька кінцева точка LLM
 Any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	 Будь-який рушій, що розмовляє API OpenAI, такий як llama.cpp, або розміщений сервіс з його ключем.
@@ -1540,7 +1539,7 @@ Choose a model	Виберіть модель
 Ghidra is analysing the original. Pausing doesn't stop it, so nothing is lost.	 Гідра аналізує оригінал. Пауза не зупиняє його, тому нічого не втрачається.
 Stop the analysis	Зупинити аналіз
 Ghidra stays off for this project until your next request, which starts it again from the beginning. Until then, decompiling uses the built-in engine.	 Ghidra залишається вимкненою для цього проєкту до вашого наступного запиту, який запускає його знову з початку. До того часу декомпіляція використовує вбудований механізм.
-Stop Ghidra's analysis	Зупинити аналіз Гідри
+Stop Ghidra's analysis	Зупинити аналіз Ghidra
+
 # Saved-builder notice: English until native-speaker review.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	Штучний інтелект, обраний для цього проєкту ({saved}), вимкнено або більше не налаштовано. Замість нього збирає {used}.
-# Saved-builder notice: English until native-speaker review.	
