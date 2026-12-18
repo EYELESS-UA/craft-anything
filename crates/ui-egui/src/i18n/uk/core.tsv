@@ -692,7 +692,7 @@ Match my pictures	Зістав мої зображення
 Match static code to what ran	 Зіставте статичний код з тим, що виконувалося
 Maximise	Максимізувати
 May I run "{title}"?	 Чи можу я запустити "{title}"?
-May I {action}?	Чи можу я {дія}?
+May I {action}?	Чи можу я {action}?
 Measure which code ran	 Виміряйте, який код виконувався
 Medium	Середній
 Memory for Ghidra	Пам'ять про Гідру
@@ -701,7 +701,7 @@ Mode	Режим
 Text bigger or smaller: Ctrl/⌘ + and Ctrl/⌘ −. Ctrl/⌘ 0 resets it.	Збільшення або зменшення тексту: Ctrl/⌘ + та Ctrl/⌘ −. Ctrl/⌘ 0 скидає його.
 Model	Модель
 Model options	Варіанти моделі
-Model: {model}	Модель: {модель}
+Model: {model}	Модель: {model}
 Modules	Модулі
 More detail	Більше деталей
 More makes a big program's first look faster.	Більше пришвидшує перший перегляд великої програми.
