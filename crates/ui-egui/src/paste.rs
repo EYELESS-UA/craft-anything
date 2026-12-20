@@ -90,18 +90,21 @@ pub fn recover_text(raw: &mut egui::RawInput) {
 #[cfg(not(target_arch = "wasm32"))]
 fn recover_text_from(raw: &mut egui::RawInput, text: impl FnOnce() -> Option<String>) {
     let already_pasted = raw.events.iter().any(|event| matches!(event, egui::Event::Paste(_)));
-    let paste_key = raw.events.iter().any(|event| {
+    let paste_key = raw.events.iter().position(|event| {
         matches!(event, egui::Event::Key { key: egui::Key::V, pressed: true, modifiers, .. } if modifiers.command)
             || matches!(event, egui::Event::Key { key: egui::Key::Insert, pressed: true, modifiers, .. } if modifiers.shift && !modifiers.command)
             || matches!(event, egui::Event::Key { key: egui::Key::Paste, pressed: true, .. })
     });
-    if already_pasted || !paste_key {
+    let Some(paste_key) = paste_key else {
+        return;
+    };
+    if already_pasted {
         return;
     }
     if let Some(text) = text() {
         let text = text.replace("\r\n", "\n");
         if !text.is_empty() {
-            raw.events.push(egui::Event::Paste(text));
+            raw.events.insert(paste_key + 1, egui::Event::Paste(text));
         }
     }
 }
@@ -210,15 +213,18 @@ mod tests {
     }
 
     #[test]
-    fn text_on_ctrl_v_release_is_added_before_egui_processes_it() {
+    fn text_on_ctrl_v_press_is_added_after_the_key_before_following_text() {
         let mut raw = egui::RawInput::default();
         raw.events.push(key(true));
+        raw.events.push(egui::Event::Text("following".into()));
         recover_text_from(&mut raw, || Some("clipboard text".into()));
         assert!(raw.events.iter().any(|event| matches!(event, egui::Event::Paste(text) if text == "clipboard text")));
+        assert!(matches!(&raw.events[1], egui::Event::Paste(text) if text == "clipboard text"));
+        assert!(matches!(&raw.events[2], egui::Event::Text(text) if text == "following"));
 
         let mut existing = egui::RawInput::default();
         existing.events.push(egui::Event::Paste("already here".into()));
-        existing.events.push(key(false));
+        existing.events.push(key(true));
         recover_text_from(&mut existing, || Some("different text".into()));
         assert_eq!(existing.events.iter().filter(|event| matches!(event, egui::Event::Paste(_))).count(), 1);
     }
