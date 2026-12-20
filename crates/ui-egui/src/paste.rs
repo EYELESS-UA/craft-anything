@@ -81,6 +81,31 @@ pub fn picture_wanted(ctx: &egui::Context) -> bool {
     now.wanted
 }
 
+/// Recover a native text paste before egui processes `RawInput`.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn recover_text(raw: &mut egui::RawInput) {
+    recover_text_from(raw, || arboard::Clipboard::new().and_then(|mut clipboard| clipboard.get_text()).ok());
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn recover_text_from(raw: &mut egui::RawInput, text: impl FnOnce() -> Option<String>) {
+    let already_pasted = raw.events.iter().any(|event| matches!(event, egui::Event::Paste(_)));
+    let paste_key = raw.events.iter().any(|event| {
+        matches!(event, egui::Event::Key { key: egui::Key::V, pressed: true, modifiers, .. } if modifiers.command)
+            || matches!(event, egui::Event::Key { key: egui::Key::Insert, pressed: true, modifiers, .. } if modifiers.shift && !modifiers.command)
+            || matches!(event, egui::Event::Key { key: egui::Key::Paste, pressed: true, .. })
+    });
+    if already_pasted || !paste_key {
+        return;
+    }
+    if let Some(text) = text() {
+        let text = text.replace("\r\n", "\n");
+        if !text.is_empty() {
+            raw.events.push(egui::Event::Paste(text));
+        }
+    }
+}
+
 /// The pictures on the clipboard, as files: copied picture files as they are, or a copied image
 /// saved as a PNG in `dir` (clearing out old pastes not in `keep`). Empty when it holds neither.
 /// A copied picture a message can't take (over 20 MB, or not a picture inside whatever its name
@@ -182,6 +207,20 @@ mod tests {
         assert!(!step(Watch::default(), &copy, egui::Modifiers::COMMAND).wanted);
         // A Paste key needs nothing held.
         assert!(step(Watch::default(), &[key_with(egui::Key::Paste, false, NONE)], NONE).wanted);
+    }
+
+    #[test]
+    fn text_on_ctrl_v_release_is_added_before_egui_processes_it() {
+        let mut raw = egui::RawInput::default();
+        raw.events.push(key(true));
+        recover_text_from(&mut raw, || Some("clipboard text".into()));
+        assert!(raw.events.iter().any(|event| matches!(event, egui::Event::Paste(text) if text == "clipboard text")));
+
+        let mut existing = egui::RawInput::default();
+        existing.events.push(egui::Event::Paste("already here".into()));
+        existing.events.push(key(false));
+        recover_text_from(&mut existing, || Some("different text".into()));
+        assert_eq!(existing.events.iter().filter(|event| matches!(event, egui::Event::Paste(_))).count(), 1);
     }
 
     /// A prompt box shown each frame; `.1` counts the frames it asked for a pasted picture.
