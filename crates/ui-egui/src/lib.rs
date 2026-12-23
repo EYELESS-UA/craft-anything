@@ -247,6 +247,8 @@ pub enum Done {
         /// The first picture over 20 MB, if any (checked on the worker that read the paste).
         refused: Option<String>,
     },
+    /// Text was read from the clipboard on a worker for a native paste.
+    PastedText(String),
     /// Picture sizes were checked on a worker, before the UI attaches them.
     PicturesChecked {
         files: Vec<PathBuf>,
@@ -625,6 +627,10 @@ pub struct CraftApp {
     pub drafts: std::collections::HashMap<u64, project::Draft>,
     /// A picture still being pasted into the open project's prompt box (`paste_pictures`).
     pub pending_paste: Option<project::PendingPaste>,
+    /// A text clipboard read started by Ctrl+V, still waiting for its worker.
+    pending_text_paste_job: Option<u64>,
+    /// Recovered text waiting for the next raw-input frame to deliver it.
+    pending_text_paste: Option<String>,
     /// Picture-size checks still running for each project's prompt box, and for Make. Send and
     /// Make Start wait only for their own destination.
     pending_attach_checks: std::collections::BTreeMap<PathBuf, usize>,
@@ -841,6 +847,8 @@ impl CraftApp {
             runs: craft_anything_ai::rebuild::RunSet::new(craft_anything_engine::settings::BuildSettings::default().parallel),
             drafts: Default::default(),
             pending_paste: None,
+            pending_text_paste_job: None,
+            pending_text_paste: None,
             pending_attach_checks: Default::default(),
             pending_make_checks: 0,
             send_after_checks: Default::default(),
@@ -2196,6 +2204,12 @@ impl CraftApp {
         };
         match done {
             Done::Nothing => {}
+            Done::PastedText(text) => {
+                if self.pending_text_paste_job == Some(job) {
+                    self.pending_text_paste_job = None;
+                    self.pending_text_paste = Some(text);
+                }
+            }
             Done::Projects { mut projects, active, read } => {
                 // Reads can finish out of order. One that began before the newest read is
                 // already older than what the newest one will deliver, even if both began from
@@ -2965,7 +2979,20 @@ impl eframe::App for CraftApp {
         #[cfg(all(not(target_os = "macos"), not(target_arch = "wasm32")))]
         {
             let _ = ctx;
-            paste::recover_text(raw_input);
+            if let Some(text) = self.pending_text_paste.take() {
+                paste::deliver_recovered_text(raw_input, &text);
+            }
+            let already_pasted = raw_input.events.iter().any(|event| matches!(event, egui::Event::Paste(_)));
+            if !already_pasted && self.pending_text_paste_job.is_none() && paste::paste_key_pressed(raw_input) {
+                let job = self.jobs.spawn("Read pasted text", false, |_| {
+                    let text = match arboard::Clipboard::new() {
+                        Ok(mut clipboard) => clipboard.get_text().ok().unwrap_or_default(),
+                        Err(_) => String::new(),
+                    };
+                    Ok(Done::PastedText(text))
+                });
+                self.pending_text_paste_job = Some(job);
+            }
         }
         #[cfg(all(not(target_os = "macos"), target_arch = "wasm32"))]
         let _ = (ctx, raw_input);
