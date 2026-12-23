@@ -83,28 +83,53 @@ pub fn picture_wanted(ctx: &egui::Context) -> bool {
 
 /// Recover a native text paste before egui processes `RawInput`.
 #[cfg(not(target_arch = "wasm32"))]
-pub fn recover_text(raw: &mut egui::RawInput) {
-    recover_text_from(raw, || arboard::Clipboard::new().and_then(|mut clipboard| clipboard.get_text()).ok());
+pub fn paste_key_pressed(raw: &egui::RawInput) -> bool {
+    raw.events.iter().any(|event| {
+        matches!(event, egui::Event::Key { key: egui::Key::V, pressed: true, modifiers, .. } if modifiers.command)
+            || matches!(event, egui::Event::Key { key: egui::Key::Insert, pressed: true, modifiers, .. } if modifiers.shift && !modifiers.command)
+            || matches!(event, egui::Event::Key { key: egui::Key::Paste, pressed: true, .. })
+    })
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+pub fn deliver_recovered_text(raw: &mut egui::RawInput, text: &str) {
+    if raw.events.iter().any(|event| matches!(event, egui::Event::Paste(_))) {
+        return;
+    }
+    let text = text.replace("\r\n", "\n");
+    if text.is_empty() {
+        return;
+    }
+    recover_text_from(raw, || Some(text));
 }
 
 #[cfg(not(target_arch = "wasm32"))]
 fn recover_text_from(raw: &mut egui::RawInput, text: impl FnOnce() -> Option<String>) {
     let already_pasted = raw.events.iter().any(|event| matches!(event, egui::Event::Paste(_)));
-    let paste_key = raw.events.iter().position(|event| {
-        matches!(event, egui::Event::Key { key: egui::Key::V, pressed: true, modifiers, .. } if modifiers.command)
-            || matches!(event, egui::Event::Key { key: egui::Key::Insert, pressed: true, modifiers, .. } if modifiers.shift && !modifiers.command)
-            || matches!(event, egui::Event::Key { key: egui::Key::Paste, pressed: true, .. })
-    });
-    let Some(paste_key) = paste_key else {
-        return;
-    };
+    let paste_keys: Vec<usize> = raw
+        .events
+        .iter()
+        .enumerate()
+        .filter_map(|(index, event)| {
+            let paste_key = matches!(event, egui::Event::Key { key: egui::Key::V, pressed: true, modifiers, .. } if modifiers.command)
+                || matches!(event, egui::Event::Key { key: egui::Key::Insert, pressed: true, modifiers, .. } if modifiers.shift && !modifiers.command)
+                || matches!(event, egui::Event::Key { key: egui::Key::Paste, pressed: true, .. });
+            paste_key.then_some(index)
+        })
+        .collect();
     if already_pasted {
         return;
     }
     if let Some(text) = text() {
         let text = text.replace("\r\n", "\n");
         if !text.is_empty() {
-            raw.events.insert(paste_key + 1, egui::Event::Paste(text));
+            if paste_keys.is_empty() {
+                raw.events.push(egui::Event::Paste(text));
+            } else {
+                for paste_key in paste_keys.into_iter().rev() {
+                    raw.events.insert(paste_key + 1, egui::Event::Paste(text.clone()));
+                }
+            }
         }
     }
 }
@@ -222,11 +247,30 @@ mod tests {
         assert!(matches!(&raw.events[1], egui::Event::Paste(text) if text == "clipboard text"));
         assert!(matches!(&raw.events[2], egui::Event::Text(text) if text == "following"));
 
+        let mut several = egui::RawInput::default();
+        several.events.push(key(true));
+        several.events.push(egui::Event::Text("middle".into()));
+        several.events.push(key(true));
+        several.events.push(egui::Event::Text("last".into()));
+        recover_text_from(&mut several, || Some("clipboard text".into()));
+        assert_eq!(several.events.iter().filter(|event| matches!(event, egui::Event::Paste(_))).count(), 2);
+        assert!(matches!(&several.events[1], egui::Event::Paste(text) if text == "clipboard text"));
+        assert!(matches!(&several.events[4], egui::Event::Paste(text) if text == "clipboard text"));
+
         let mut existing = egui::RawInput::default();
         existing.events.push(egui::Event::Paste("already here".into()));
         existing.events.push(key(true));
         recover_text_from(&mut existing, || Some("different text".into()));
         assert_eq!(existing.events.iter().filter(|event| matches!(event, egui::Event::Paste(_))).count(), 1);
+
+        let mut later = egui::RawInput::default();
+        deliver_recovered_text(&mut later, "delivered later");
+        assert!(later.events.iter().any(|event| matches!(event, egui::Event::Paste(text) if text == "delivered later")));
+
+        let mut native = egui::RawInput::default();
+        native.events.push(egui::Event::Paste("native".into()));
+        deliver_recovered_text(&mut native, "not delivered");
+        assert_eq!(native.events.iter().filter(|event| matches!(event, egui::Event::Paste(_))).count(), 1);
     }
 
     /// A prompt box shown each frame; `.1` counts the frames it asked for a pasted picture.
